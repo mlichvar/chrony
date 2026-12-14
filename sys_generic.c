@@ -180,6 +180,7 @@ update_slew(void)
   struct timespec now, end_of_slew;
 
   max_corr_freq = CNF_GetMaxSlewRate() / 1.0e6;
+  max_corr_freq = CLAMP(0.0, max_corr_freq, 1.0);
 
   /* Remove currently running timeout */
   SCH_RemoveTimeout(slew_timeout_id);
