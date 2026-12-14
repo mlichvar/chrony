@@ -33,7 +33,7 @@ for command in \
 	"maxdelaydevratio $server 5.0" \
 	"maxdelayratio $server 3.0" \
 	"maxpoll $server 12" \
-	"maxupdateskew $server 10.0" \
+	"maxupdateskew 10.0" \
 	"minpoll $server 10" \
 	"minstratum $server 1" \
 	"polltarget $server 10" \
