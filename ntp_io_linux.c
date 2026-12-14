@@ -445,7 +445,7 @@ NIO_Linux_Initialise(void)
        and this functionality disabled in get_saved_tx_message(). */
 
     if (check_timestamping_option(SOF_TIMESTAMPING_OPT_ID)) {
-      ts_tx_flags |= SOF_TIMESTAMPING_OPT_ID;
+      ts_flags |= SOF_TIMESTAMPING_OPT_ID;
 
       saved_tx_messages = ARR_CreateInstance(sizeof (struct SavedTxMessage));
       ARR_SetSize(saved_tx_messages, tx_buffers);
@@ -722,7 +722,9 @@ get_saved_tx_message(SCK_Message *message)
 
     ARR_DestroyInstance(saved_tx_messages);
     saved_tx_messages = NULL;
-    ts_tx_flags &= ~SOF_TIMESTAMPING_OPT_ID;
+    /* Existing server sockets may keep getting incrementing IDs
+       assigned by the kernel, but they will be ignored */
+    ts_flags &= ~SOF_TIMESTAMPING_OPT_ID;
     return 0;
   }
 

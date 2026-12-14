@@ -11,8 +11,10 @@ server_conf="maxtxbuffers 4"
 client_conf="maxtxbuffers 4
 logdir tmp
 log measurements"
+client_server_options="minpoll 6 maxpoll 6 xleave"
 server_chronyd_options="-d"
 client_chronyd_options="-d"
+max_sync_time=270
 
 run_test || test_fail
 
@@ -23,8 +25,12 @@ check_sync || test_fail
 
 check_log_messages "Transmit ID not supported" 0 0 || test_skip
 check_log_messages "maxtxbuffers too small" 0 0 || test_fail
-check_log_messages "Found saved message" 30 60 || test_fail
-check_file_messages "111 111 1111.* 4B K K\$" 30 60 measurements.log || test_fail
-check_file_messages "111 111 1111.* 4B [^K] .\$" 0 0 measurements.log || test_fail
+check_file_messages "Found saved message" 153 155 log.1 || test_fail
+check_file_messages "Found saved message" 154 156 log.2 || test_fail
+check_file_messages "Could not send message" 0 0 log.1 || test_fail
+check_file_messages "Could not send message" 0 0 log.2 || test_fail
+check_file_messages " 111 111 .* 4B K K\$" 2 2 measurements.log || test_fail
+check_file_messages " 111 111 .* 4I K K\$" 152 154 measurements.log || test_fail
+check_file_messages " 111 111 .* 4. [^K] .\$" 0 0 measurements.log || test_fail
 
 test_pass
