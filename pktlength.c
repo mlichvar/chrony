@@ -133,6 +133,7 @@ static const struct request_length request_lengths[] = {
   REQ_LENGTH_ENTRY(modify_offset, null),        /* MODIFY_OFFSET */
   REQ_LENGTH_ENTRY(local, null),                /* LOCAL3 */
   REQ_LENGTH_ENTRY(ntp_source, null),           /* ADD_SOURCE2 */
+  REQ_LENGTH_ENTRY(modify_maxslewrate, null),   /* MODIFY_MAXSLEWRATE */
 };
 
 static const uint16_t reply_lengths[] = {

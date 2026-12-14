@@ -222,6 +222,7 @@ for chronyc_conf in \
 	"maxdelaydevratio 1.2.3.4 5.0" \
 	"maxdelayratio 1.2.3.4 3.0" \
 	"maxpoll 1.2.3.4 5" \
+	"maxslewrate 1000.0" \
 	"maxupdateskew 10.0" \
 	"minpoll 1.2.3.4 3" \
 	"minstratum 1.2.3.4 1" \
@@ -446,6 +447,7 @@ maxdelay 192.168.123.1 1e-2
 maxdelaydevratio 192.168.123.1 5.0
 maxdelayratio 192.168.123.1 3.0
 maxpoll 192.168.123.1 5
+maxslewrate 1000.0
 maxupdateskew 10.0
 minpoll 192.168.123.1 3
 minstratum 192.168.123.1 1
@@ -461,6 +463,7 @@ run_test || test_fail
 check_chronyd_exit || test_fail
 
 check_chronyc_output "^200 OK
+200 OK
 200 OK
 200 OK
 200 OK

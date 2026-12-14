@@ -292,6 +292,11 @@ burst 1/2
 BE WARNED: Certain software will be seriously affected by such jumps in the
 system time. (That is the reason why *chronyd* uses slewing normally.)
 
+[[maxslewrate]]*maxslewrate* _rate-in-ppm_::
+This command has the same effect as the
+<<chrony.conf.adoc#maxslewrate,*maxslewrate*>> directive in the configuration
+file.
+
 [[maxupdateskew]]*maxupdateskew* _skew-in-ppm_::
 This command has the same effect as the
 <<chrony.conf.adoc#maxupdateskew,*maxupdateskew*>> directive in the

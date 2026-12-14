@@ -406,6 +406,17 @@ handle_modify_polltarget(CMD_Request *rx_message, CMD_Reply *tx_message)
 /* ================================================== */
 
 static void
+handle_modify_maxslewrate(CMD_Request *rx_message, CMD_Reply *tx_message)
+{
+  double rate;
+
+  rate = UTI_FloatNetworkToHost(rx_message->data.modify_maxslewrate.new_max_slew_rate);
+  CNF_SetMaxSlewRate(rate);
+}
+
+/* ================================================== */
+
+static void
 handle_modify_maxupdateskew(CMD_Request *rx_message, CMD_Reply *tx_message)
 {
   REF_ModifyMaxupdateskew(UTI_FloatNetworkToHost(rx_message->data.modify_maxupdateskew.new_max_update_skew));
@@ -1443,6 +1454,9 @@ handle_readwrite_commands(int command, CMD_Request *request, CMD_Reply *reply)
       break;
     case REQ_MODIFY_MAXPOLL:
       handle_modify_maxpoll(request, reply);
+      break;
+    case REQ_MODIFY_MAXSLEWRATE:
+      handle_modify_maxslewrate(request, reply);
       break;
     case REQ_MODIFY_MAXUPDATESKEW:
       handle_modify_maxupdateskew(request, reply);

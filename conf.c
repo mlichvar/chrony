@@ -2271,6 +2271,15 @@ CNF_GetMaxSlewRate(void)
 
 /* ================================================== */
 
+void
+CNF_SetMaxSlewRate(double rate)
+{
+  LOG(LOGS_INFO, "New maxslewrate %f ppm", rate);
+  max_slew_rate = rate;
+}
+
+/* ================================================== */
+
 double
 CNF_GetClockPrecision(void)
 {

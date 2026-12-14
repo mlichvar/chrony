@@ -827,6 +827,22 @@ process_cmd_polltarget(CMD_Request *msg, char *line)
 /* ================================================== */
 
 static int
+process_cmd_maxslewrate(CMD_Request *msg, char *line)
+{
+  double rate;
+
+  if (sscanf(line, "%lf", &rate) != 1)
+    return 0;
+
+  msg->data.modify_maxslewrate.new_max_slew_rate = UTI_FloatHostToNetwork(rate);
+  msg->command = htons(REQ_MODIFY_MAXSLEWRATE);
+
+  return 1;
+}
+
+/* ================================================== */
+
+static int
 process_cmd_maxupdateskew(CMD_Request *msg, char *line)
 {
   int ok;
@@ -1211,6 +1227,7 @@ give_help(void)
     "tracking\0Display system time information\0"
     "makestep\0Correct clock by stepping immediately\0"
     "makestep <threshold> <updates>\0Configure automatic clock stepping\0"
+    "maxslewrate <rate>\0Modify maximum slew rate\0"
     "maxupdateskew <skew>\0Modify maximum valid skew to update frequency\0"
     "waitsync [<max-tries> [<max-correction> [<max-skew> [<interval>]]]]\0"
                           "Wait until synchronised in specified limits\0"
@@ -1333,7 +1350,7 @@ command_name_generator(const char *text, int state)
     "clients", "cmdaccheck", "cmdallow", "cmddeny", "cyclelogs", "delete",
     "deny", "dns", "dump", "exit", "help", "keygen", "local", "makestep",
     "manual", "maxdelay", "maxdelaydevratio", "maxdelayratio", "maxpoll",
-    "maxupdateskew", "minpoll", "minstratum", "ntpdata",
+    "maxslewrate", "maxupdateskew", "minpoll", "minstratum", "ntpdata",
     "offline", "offset", "online", "onoffline",
     "polltarget", "quit", "refresh", "rekey", "reload", "reselect", "reselectdist", "reset",
     "retries", "rtcdata", "selectdata", "selectopts", "serverstats", "settime",
@@ -3502,6 +3519,8 @@ process_line(char *line)
     do_normal_submit = process_cmd_maxdelayratio(&tx_message, line);
   } else if (!strcmp(command, "maxpoll")) {
     do_normal_submit = process_cmd_maxpoll(&tx_message, line);
+  } else if (!strcmp(command, "maxslewrate")) {
+    do_normal_submit = process_cmd_maxslewrate(&tx_message, line);
   } else if (!strcmp(command, "maxupdateskew")) {
     do_normal_submit = process_cmd_maxupdateskew(&tx_message, line);
   } else if (!strcmp(command, "minpoll")) {
