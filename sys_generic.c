@@ -57,9 +57,6 @@ static double max_freq;
    in local time */
 static double max_freq_change_delay;
 
-/* Maximum allowed frequency offset relative to the base frequency */
-static double max_corr_freq;
-
 /* Amount of outstanding offset to process */
 static double offset_register;
 
@@ -179,8 +176,10 @@ clamp_freq(double freq)
 static void
 update_slew(void)
 {
-  double old_slew_freq, total_freq, corr_freq, duration, excess_duration;
+  double max_corr_freq, old_slew_freq, total_freq, corr_freq, duration, excess_duration;
   struct timespec now, end_of_slew;
+
+  max_corr_freq = CNF_GetMaxSlewRate() / 1.0e6;
 
   /* Remove currently running timeout */
   SCH_RemoveTimeout(slew_timeout_id);
@@ -407,8 +406,6 @@ SYS_Generic_CompleteFreqDriver(double max_set_freq_ppm, double max_set_freq_dela
   slew_freq = 0.0;
   offset_register = 0.0;
   slew_excess_duration = 0.0;
-
-  max_corr_freq = CNF_GetMaxSlewRate() / 1.0e6;
 
   fastslew_min_offset = min_fastslew_offset;
   fastslew_max_rate = max_fastslew_rate / 1.0e6;
