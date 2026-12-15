@@ -2015,9 +2015,11 @@ to be already configured when *chronyd* is started.
 This directive can also change the path of the Unix domain command socket,
 which is used by *chronyc* to send configuration commands. The socket must be
 in a directory that is accessible only by the root or _chrony_ user. The
-directory will be created on start if it does not exist. The compiled-in default
-path of the socket is _@CHRONYRUNDIR@/chronyd.sock_. The socket can be
-disabled by setting the path to _/_.
+directory will be created on start if it does not exist. The socket will be
+available to *chronyc* after initialisation from the RTC (with the *-s* option)
+and NTP servers (with the *initstepslew* directive). The compiled-in default
+path of the socket is _@CHRONYRUNDIR@/chronyd.sock_. The socket can be disabled
+by setting the path to _/_.
 +
 By default, *chronyd* binds the UDP sockets to the addresses _127.0.0.1_ and
 _::1_ (i.e. the loopback interface). This blocks all access except from

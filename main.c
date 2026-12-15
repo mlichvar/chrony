@@ -252,6 +252,9 @@ post_init_ntp_hook(void *anything)
     REF_SetMode(ref_mode);
   }
 
+  /* Start accepting commands that change the state */
+  CAM_OpenUnixSocket();
+
   notify_system_manager(1);
 
   /* Send an empty message to the foreground process so it can exit.
@@ -720,8 +723,6 @@ int main
   initialised = 1;
 
   UTI_SetQuitSignalsHandler(signal_cleanup, 1);
-
-  CAM_OpenUnixSocket();
 
   if (scfilter_level)
     SYS_EnableSystemCallFilter(scfilter_level, SYS_MAIN_PROCESS);
